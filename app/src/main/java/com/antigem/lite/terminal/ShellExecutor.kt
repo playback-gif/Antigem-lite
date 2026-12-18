@@ -67,7 +67,7 @@ class ShellExecutor(private val context: Context) {
                     )
                 }
                 val clipped = if (out.length > 12000) out.take(12000) + "\n...[truncated]" else out
-                ShellResult(proc.exitCode(), clipped.ifEmpty { "(no output)" }, currentDir.absolutePath)
+                ShellResult(proc.exitValue(), clipped.ifEmpty { "(no output)" }, currentDir.absolutePath)
             } catch (e: Exception) {
                 ShellResult(1, "Shell error: ${e.message}", currentDir.absolutePath)
             }
